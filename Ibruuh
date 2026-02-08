@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Typing Animation</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Playfair Display', serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:black;
+}
+
+/* password screen */
+#login{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+    color:white;
+}
+
+#login input{
+    padding:10px;
+    font-size:18px;
+    border-radius:5px;
+    border:none;
+    margin-top:10px;
+    background:#111;
+    color:white;
+}
+
+#login button{
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:5px;
+    background:#ff4d6d;
+    color:white;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+/* main content */
+#content{
+    display:none;
+    text-align:center;
+    width:100%;
+    height:100%;
+    background-color:black; /* dark base */
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.typing{
+    font-size:28px;
+    max-width:750px;
+    border-right:3px solid white;
+    white-space:pre-wrap;
+    overflow:hidden;
+    line-height:1.8;
+    color:white;
+    text-shadow: 0 0 8px #ff4d6d, 0 0 15px #ff7aa3; /* glow effect */
+}
+
+/* petals */
+.petal{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:18px;
+    top:-20px;
+    animation:fall linear infinite;
+    opacity:0.9;
+}
+@keyframes fall{
+    to{transform:translateY(110vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+<h2>Enter Password</h2>
+<input id="pass" type="password">
+<button onclick="check()">Open</button>
+</div>
+
+<div id="content">
+<div id="text" class="typing"></div>
+</div>
+
+<!-- typing sounds -->
+<audio id="typeSound1" src="type1.mp3"></audio>
+<audio id="typeSound2" src="type2.mp3"></audio>
+<audio id="typeSound3" src="type3.mp3"></audio>
+
+<script>
+// long message without emojis
+const message = `আজকের দিনটা অদ্ভুতভাবে ফাঁকা এবং শান্ত মনে হচ্ছে। প্রতিটি মুহূর্তে আপনার উপস্থিতির অভাব অনুভূত হচ্ছে। প্রতিদিনের ছোট্ট কথাগুলোই মনে হচ্ছে আজ বিশেষ এবং মূল্যবান। আশা করি খুব শিগগিরই আমরা আবার কথা বলব, এবং তখন সারাদিনের ফাঁকা মুহূর্তগুলো আনন্দে পূর্ণ হয়ে যাবে।`;
+
+let i=0;
+const sounds = [
+  document.getElementById('typeSound1'),
+  document.getElementById('typeSound2'),
+  document.getElementById('typeSound3')
+];
+
+function typeWriter(){
+    if(i<message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+
+        // random typing sound
+        let sound = sounds[Math.floor(Math.random()*sounds.length)];
+        sound.currentTime=0;
+        sound.play();
+
+        i++;
+        setTimeout(typeWriter,160); // slow typing
+    }
+}
+
+function check(){
+ if(document.getElementById("pass").value=="6116"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="flex";
+    typeWriter();
+ }
+}
+
+/* petals */
+for(let j=0;j<60;j++){ // increased petals
+ let p=document.createElement("div");
+ p.className="petal";
+ p.innerHTML="❀";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(5+Math.random()*7)+"s";
+ p.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
