@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Typing Animation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Playfair Display', serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(180deg,#000000,#140010,#000000);
+}
+
+#login{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+    color:white;
+}
+
+#login input{
+    padding:12px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+    margin-top:10px;
+    background:#111;
+    color:white;
+}
+
+#login button{
+    padding:10px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#ff4d6d;
+    color:white;
+    margin-top:12px;
+    cursor:pointer;
+}
+
+#content{
+    display:none;
+    text-align:center;
+    width:100%;
+    height:100%;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.typing{
+    font-family:'Great Vibes', cursive;
+    font-size:36px;
+    max-width:800px;
+    border-right:3px solid #ff7aa3;
+    white-space:pre-wrap;
+    overflow:hidden;
+    line-height:1.9;
+    color:#ffffff;
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 25px #ff7aa3,
+        0 0 40px #ff1e56;
+}
+
+.petal{
+    position:absolute;
+    color:#ff4d6d;
+    top:-20px;
+    animation:fall linear infinite;
+    opacity:0.9;
+    text-shadow:0 0 8px #ff4d6d;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+<h2>Enter Password</h2>
+<input id="pass" type="password">
+<button onclick="check()">Open</button>
+</div>
+
+<div id="content">
+<div id="text" class="typing"></div>
+</div>
+
+<script>
+const message = `আজকের দিনটা অদ্ভুতভাবে ফাঁকা এবং শান্ত মনে হচ্ছে। প্রতিটি মুহূর্তে আপনার উপস্থিতির অভাব অনুভূত হচ্ছে। প্রতিদিনের ছোট্ট কথাগুলোই মনে হচ্ছে আজ বিশেষ এবং মূল্যবান। আশা করি খুব শিগগিরই আমরা আবার কথা বলব, এবং তখন সারাদিনের ফাঁকা মুহূর্তগুলো আনন্দে পূর্ণ হয়ে যাবে।`;
+
+let i=0;
+
+function typeWriter(){
+    if(i<message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter,150);
+    }
+}
+
+function check(){
+ if(document.getElementById("pass").value=="6116"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="flex";
+    typeWriter();
+ }
+}
+
+for(let j=0;j<90;j++){
+ let p=document.createElement("div");
+ p.className="petal";
+ p.innerHTML="❀";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(6+Math.random()*8)+"s";
+ p.style.fontSize=(16+Math.random()*25)+"px";
+ document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
